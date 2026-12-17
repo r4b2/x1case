@@ -12,6 +12,8 @@ One-piece interim stand for the bare lid and board: two shoes joined by a vertic
 | `profile.png`, `preview.png` | side profile and iso view |
 | `stand_shoe.3mf` | same part standing on its base, centred on the 256 mm bed, ready to open in Bambu Studio (`print.png` shows it) |
 | `stand_shoe_petg_hf.json` | Bambu Studio process preset for it (inherits 0.20mm Standard @BBL P2S) |
+| `stand_shoe_portrait.stl`, `.3mf`, `solidcraft_portrait.json` | portrait variant (below), same layout as the files above |
+| `profile_portrait.png`, `preview_portrait.png` | its side profile and back view (OpenSCAD renders of the STL) |
 
 ## Design
 
@@ -22,6 +24,18 @@ One-piece interim stand for the bare lid and board: two shoes joined by a vertic
 - Size 97 x 130 x 140 mm, volume 346 094 mm³, one body.
 - Print standing on the base, no supports. PETG-HF, 5 walls, 40 % gyroid or less (the web is solid), 0.2 mm layers.
 - Strength is a hand estimate: 5 kg design load about 70 mm in front of the plate gives about 3.4 N·m. Inserts see about 17 N pull and 12 N shear each, the plate section above the web about 1 MPa across layers. Not checked by FEA or a print.
+
+## Portrait variant
+
+![portrait profile](profile_portrait.png)
+![portrait preview](preview_portrait.png)
+
+For testing in portrait: the plate stays where it is, and the lid and board turn 90° together (the eDP cable ties them) and stand on their short edges. The part is the same except for one change: the board slot is 14 mm instead of 8.6 mm (1 mm board, 1 mm chip side, 0.6 mm fit, 10 mm heatsink, 1.4 mm spare). In portrait the slot and its 50 mm rear wall sit at the board's short end, where a blower and the start of a fin stack stand about 10 mm off the board; the 8.6 mm slot only cleared the 6 mm coils. The board's rear wall, the web and the plate move back 5.52 mm with it (5.4 mm across the 12° lean), so the plate still clears the heatsink by 5.6 mm at its top.
+
+- Push the lid's hinge edge against one end of the part: the board (138 mm wide, its fin edge about 4 mm from the hinge edge) then sits on both shoes, and the lid's centre (124 mm from the hinge edge) stays between them. The lower hinge stub sits 44 mm up, above the 20 mm front wall.
+- The lid's centre of gravity rises to about 180 mm, but the lean moves it back towards the plate, so the arm sees less torque than in landscape.
+- Size 102.5 x 130 x 140 mm, volume 347 086 mm³, one body. Print it like the landscape part, with the same preset.
+- Not checked: what sits on the board's last 50 mm, or whether the blower housing reaches past the board outline into the slot floor.
 
 ## Printing (Bambu Studio, P2S 0.4 mm, Bambu PETG HF)
 
