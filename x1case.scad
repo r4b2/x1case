@@ -34,7 +34,7 @@ stub_out = 12;      // how far a stub sticks out past the glass (measured)
 fit = 0.3;          // lid clearance per side
 // Cable bundle (eDP, touch, webcam, Wi-Fi) leaving the lid's bottom edge at the old hinge gap
 // x = 0 is the lid edge that sits on the right when you look at the glass (test_corner fit check: the cable sits ~70 mm from that corner)
-cable_exits = [[61, 20], [lid_w - 70, 40]]; // [start x, width]: one centred ~71 mm from the x = 0 edge, the other 30-70 mm from the far edge (frame_rb print: cables sit ~40-65 mm in); round cables only, no ribbon
+cable_exits = [[61, 20], [lid_w - 75, 50]]; // [start x, width]: one centred ~71 mm from the x = 0 edge, the other 25-75 mm from the far edge (frame_rb print: cables sit ~40-65 mm in); round cables only, no ribbon
 cable_d = 5.5;            // channel depth below the lid edge, inside the bottom clamp wall (2 mm of wall stays)
 
 /* [Case] */
