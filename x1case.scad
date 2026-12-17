@@ -34,7 +34,7 @@ stub_out = 12;      // how far a stub sticks out past the glass (measured)
 fit = 0.3;          // lid clearance per side
 // Cable bundle (eDP, touch, webcam, Wi-Fi) leaving the lid's bottom edge at the old hinge gap
 // x = 0 is the lid edge that sits on the right when you look at the glass (test_corner fit check: the cable sits ~70 mm from that corner)
-cable_exits = [[50, 47], [lid_w - 75, 50]]; // [start x, width]: one 50-97 mm from the x = 0 edge (cable ~71 mm in; DC jack window and the lb bottom screw bound it), the other 25-75 mm from the far edge (frame_rb print: cables sit ~40-65 mm in); round cables only, no ribbon
+cable_exits = [[35, 62], [lid_w - 75, 50]]; // [start x, width]: one 35-97 mm from the x = 0 edge (frame_lb print: cables and their clip leave the lid over the hinge-stub hole, ~37-52 mm in; the lb bottom screw bounds the far end), the other 25-75 mm from the far edge (frame_rb print: cables sit ~40-65 mm in); round cables only, no ribbon
 cable_d = 5.5;            // channel depth below the lid edge, inside the bottom clamp wall (2 mm of wall stays)
 
 /* [Case] */
@@ -155,6 +155,10 @@ function bp(q) = board_pos + (board_flip ? [board_w - q[0], board_h - q[1]] : [q
 blowers_g = [for (b = blowers) concat(bp(b), [b[2]])];                                            // [x, y, d] global
 fins_g = [for (f = fin_exhausts) [bp([f[0] + (board_flip ? f[1] : 0), 0])[0], f[1]]];                  // [start x, width] global
 dc_x = bp([dc_jack_x, 0])[0];                                                            // jack centre, global X
+// Shell rim cut per cable channel: the jack sits on the rim right above it, so the cut stops 2.5 mm short of the
+// DC window; the cables run along the frame channel to the part that is left.
+dc_keep = [dc_x - dc_cut[0] / 2 - 2.5, dc_x + dc_cut[0] / 2 + 2.5];
+rim_x = [for (c = cable_x) c[0] < dc_keep[1] && c[1] > dc_keep[0] ? (c[0] >= dc_keep[0] ? [dc_keep[1], c[1]] : [c[0], dc_keep[0]]) : c];
 
 bounds = concat([0], seams, [W]);
 // two 120 mm fans against the side walls, each over a blower intake
@@ -217,7 +221,7 @@ for (s = seams) {
 for (s = seams, c = cable_x) if (s > c[0] - 5 && s < c[1] + 5) echo(str("WARNING: seam ", s, " cuts a cable channel"));
 for (s = seams) if (abs(s - dc_x) < dc_cut[0] / 2 + 3) echo(str("WARNING: seam ", s, " cuts the DC jack window"));
 for (x = screw_x) if (abs(x - dc_x) < dc_cut[0] / 2 + boss_d / 2) echo(str("WARNING: shell screw at x ", x, " hits the DC jack window"));
-for (c = cable_x) if (dc_x + dc_cut[0] / 2 > c[0] && dc_x - dc_cut[0] / 2 < c[1]) echo("WARNING: DC jack window overlaps a cable channel");
+for (r = rim_x) if (r[1] - r[0] < 20) echo("WARNING: DC jack window leaves a cable channel's rim cut under 20 mm");
 if (min([bezel[0], bezel[1], bezel[2]]) <= lip_w || bezel[3] <= lip_w_bottom) echo("WARNING: clamp lip covers lit pixels (lip_w or lip_w_bottom >= a bezel value)");
 
 // ---------------------------------------------------------------- helpers
@@ -339,7 +343,7 @@ module shell_full() {
       translate([0, 0, zb]) difference() {
         cube([W, H, rim_t]);
         translate([0, 0, -1]) linear_extrude(rim_t + 2) lid2d(-rim_over);
-        for (c = cable_x) translate([c[0], ly0 - fit - cable_d, -1]) cube([c[1] - c[0], cable_d + fit + rim_over + 1, rim_t + 2]);
+        for (c = rim_x) translate([c[0], ly0 - fit - cable_d, -1]) cube([c[1] - c[0], cable_d + fit + rim_over + 1, rim_t + 2]);
       }
       for (p = screw_pts) translate([p[0], p[1], zb]) cylinder(d = boss_d, h = D - zb);
       // VESA bosses + ribs
