@@ -15,7 +15,7 @@ Order: lid first (1–18) unblocks the `test_corner` print. Board and cooler (19
 | 5 | Bezel right | `bezel[1]` | 8 |
 | 6 | Bezel top | `bezel[2]` | 14 |
 | 7 | Bezel bottom | `bezel[3]` | 37 |
-| 11 | Cable exit: start x from 0,0 | `cable_exits` | two exits: centred ~70 mm from the right edge (looking at the glass; checked with `test_corner`), and 25-75 mm from the left edge (cables sit ~40-65 mm in; checked on the `frame_rb` print) |
+| 11 | Cable exit: start x from 0,0 | `cable_exits` | two exits: 50-97 mm from the right edge (looking at the glass; cable ~70 mm in, checked with `test_corner`), and 25-75 mm from the left edge (cables sit ~40-65 mm in; checked on the `frame_rb` print) |
 | 12 | Cable exit: width | `cable_exits` | round cables only, no ribbon: 20 and 50 mm channels (`cable_d` 5.5 mm deep) |
 | 16 | Thickness at the thickest point | `lid_t` | 6.7–7 (flat) |
 | 17 | Thickness 3 mm in from the edge (left / right / top / bottom) | `lid_t_edge` | 7 |
